@@ -1,0 +1,23 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+ <title>从 Vue 按钮到 Java 服务，怎样避免重复导出？ · lisonglin 技术笔记</title><meta name="description" content="导出请求已经入库，浏览器却超时了。用户再点一次，页面、接口和后台任务需要认出这是同一次操作。">
+ <link rel="icon" href="profile/avatar.svg"><link rel="stylesheet" href="reading.css?v=5a437e50a1"><link rel="stylesheet" href="profile/landscape.css?v=fb3808af88"><script defer src="reading.js?v=5495e7d528"></script></head>
+ <body class="reader"><header><div class="inside"><a class="wordmark" href="./"><img src="profile/avatar.svg" alt="" width="30" height="30">lisonglin <span>/ 技术笔记</span></a>
+ <div class="jump"><a href="articles.html">全部文章</a><a href="./#writing">← 个人主页</a></div></div><div class="progress"></div></header>
+ <main class="inside"><article><div class="articleIntro"><div><small>工程实践　 /　全栈开发　 /　03</small><h1>从 Vue 按钮到 Java 服务，怎样避免重复导出？</h1><p>导出请求已经入库，浏览器却超时了。用户再点一次，页面、接口和后台任务需要认出这是同一次操作。</p></div><img class="processor" src="profile/landscape.webp" alt="" width="1400" height="600"></div>
+ <div class="readingLayout"><aside><nav aria-label="本文目录"><strong>本文目录</strong><a href="#part-0">把一次点击变成可恢复的请求</a><a href="#part-1">让数据库决定谁先创建任务</a><a href="#part-2">区分请求重试和任务重跑</a><a href="#part-3">最后验证下载权限</a><a href="#verify">动手验证</a></nav><div class="actionLinks"><a href="export.html">报表快照与复核 <span aria-hidden="true">↗</span></a><a href="./#experience">查看项目经验 <span aria-hidden="true">↗</span></a></div></aside>
+ <div class="prose"><section id="part-0"><h2><small>01</small>把一次点击变成可恢复的请求</h2><p>在供应商 ERP 的导出场景中，用户会切换页面，也可能修改筛选条件后再导一次。我用一个简化的 Vue 示例说明设计。提交时冻结筛选条件和请求号，将待确认的请求号保存在当前用户的会话中。重试沿用原请求号，主动重新导出才创建新号。</p><div class="code"><strong>Vue 组件中的提交逻辑示意</strong><pre><code>if (sending.value) return
+sending.value = true
+try {
+  const job = await submit(pending.id, pending.filters)
+  taskId.value = job.id
+} finally {
+  sending.value = false
+}</code></pre></div><p>按钮锁只管当前组件。收到 202 和任务号后，页面转为查询任务状态。组件卸载时停止轮询，重新进入后按任务号恢复进度。</p></section><section id="part-1"><h2><small>02</small>让数据库决定谁先创建任务</h2><p>Java 服务从登录上下文读取租户与用户，校验导出范围，再对规范化的筛选条件生成摘要。任务表用三列建立唯一约束，并在一个事务中写入任务和待发送事件。</p><div class="code"><strong>HTTP 契约与唯一约束示例</strong><pre><code>POST /exports
+Idempotency-Key: exp-72
+
+202 Accepted
+Location: /exports/job-18
+
+UNIQUE (tenant_id, user_id, request_key)</code></pre></div><p>两个请求同时到达时，先查后写仍可能冲突。把创建操作放在单独的事务方法中，唯一键冲突回滚后再开新事务读取原任务，核对请求摘要。不要在已标记回滚的事务里继续查询。</p></section><section id="part-2"><h2><small>03</small>区分请求重试和任务重跑</h2><div class="labBox" data-steps><strong>模拟第二次提交</strong><div class="choices"><button aria-pressed="true">相同请求</button><button aria-pressed="false">改了条件</button><button aria-pressed="false">执行器中断</button></div><div aria-live="polite"><div class="outcome" ><b>返回已有任务 job-18</b><p>条件摘要一致。页面恢复轮询，服务端不再投递一次导出。</p></div><div class="outcome" hidden><b>409，请确认新导出</b><p>原请求号已对应另一份筛选条件。用户确认新操作后，前端换新号提交。</p></div><div class="outcome" hidden><b>沿用任务号，更新执行批次</b><p>租约过期后由新执行器领取。文件写到各自的临时路径，只有当前批次能登记最终下载地址。</p></div></div></div><p>大文件按稳定排序键分页写入，固定取数范围。如果业务要求保留申请时的每个字段，还要保存快照或引用历史版本。单独指定截止时间无法还原已被覆盖的发货状态。</p></section><section id="part-3"><h2><small>04</small>最后验证下载权限</h2><p>我会在浏览器模拟丢失首次响应，再对照请求记录、任务行和最终文件。下载时服务端重新检查当前权限，权限已收回的用户不能凭旧任务号获取报表。</p></section><section class="tryIt" id="verify"><h2>动手验证</h2><p>让两次并发提交带上同一请求号。预期两个响应指向同一任务。随后只修改筛选条件再次提交，确认旧任务和旧文件都没有被覆盖。</p><div class="actionLinks"><a href="export.html">报表快照与复核 <span aria-hidden="true">↗</span></a><a href="./#experience">查看项目经验 <span aria-hidden="true">↗</span></a></div></section>
+ <p class="scope">本文使用虚构样本说明工程方法，未引用企业数据或线上性能指标。</p></div></div>
+ </article><footer><a href="articles.html">← 返回目录</a><a href="agent.html">下一篇　做一个排查 Agent，怎样让结论有据可查？ →</a></footer></main></body></html>

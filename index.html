@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="theme-color" content="#fdfdfa">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>lisonglin · 个人技术主页 | 技术管理、系统架构与 AI 工程实践</title>
+  <meta name="description" content="我是 lisonglin，一名技术管理者、系统架构设计者和 AI 工程实践者。这里有我的项目经验、万象集交互演示和技术笔记。">
+  <script>
+    const commerceSections = ["projects","experiences","supplier-erp","coupons","check-assistant","check-store","check-growth","check-member","check-marketing","check-mall","check-presale","check-supplymesh","check-coupons","architecture","blueprint","plan-title","ai-shopping","shop-title","buy-1","buy-2","buy-3","buy-4","ai-ops","ops-title","ops-1","ops-2","ops-3","ops-4","ai-media","media-title","media-1","media-2","media-3","media-4","ai-delivery","cases","orders","identity","release","notes","checklist","legacy-assistant","legacy-store","legacy-growth","legacy-member","legacy-marketing","legacy-mall","legacy-presale","legacy-supplymesh","legacy-coupons","lab","demo","diagramTitle","diagramDesc","shared","score","verdict","about"]
+    function restoreBookmark() {
+      if (location.hash === "#check-tuji") location.replace("#featured")
+      if (commerceSections.includes(location.hash.slice(1))) {
+        location.replace('wanxiangji.html' + location.search + location.hash)
+      }
+    }
+    restoreBookmark()
+    addEventListener('hashchange',restoreBookmark)
+  </script>
+  <link rel="icon" href="profile/avatar.svg">
+  <link rel="stylesheet" href="profile/profile.css?v=bc8662bf64">
+  <link rel="stylesheet" href="profile/landscape.css?v=fb3808af88">
+  <script defer src="profile/profile.js?v=0b823483fe"></script>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#intro"><img src="profile/avatar.svg" width="34" height="34" alt="">lisonglin</a>
+    <nav aria-label="主导航" id="navigation">
+      <a href="#intro" aria-current="location">首页</a><a href="#featured">代表作品</a><a href="#skills">技术能力</a><a href="#experience">项目经验</a><a href="#ai">AI 实践</a><a href="#writing">技术文章</a>
+    </nav>
+    <a class="github" href="https://github.com/lisonglin" target="_blank" rel="noopener"> <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .8A11.4 11.4 0 0 0 8.4 23c.6.1.8-.2.8-.5v-2c-3.3.7-4-1.4-4-1.4-.6-1.4-1.4-1.7-1.4-1.7-1-.7.1-.7.1-.7 1.1.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.8 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.2 1a11 11 0 0 1 5.8 0c2.3-1.3 3.2-1 3.2-1 .7 1.7.3 2.9.2 3.2.8.8 1.2 1.9 1.2 3.2 0 4.5-2.7 5.5-5.3 5.8.4.4.8 1.1.8 2.2v3c0 .3.2.6.8.5A11.4 11.4 0 0 0 12 .8"/></svg> GitHub <span aria-hidden="true">↗</span></a>
+    <button class="menu" type="button" aria-label="导航菜单" aria-expanded="false" aria-controls="navigation"><span></span></button>
+  </div>
+</header>
+<main>
+  <section id="intro">
+    <div class="wrap hero">
+    <div class="lead">
+      <div class="kicker" aria-hidden="true">独立技术笔记</div>
+      <h1>你好，我是 <em>lisonglin</em><span class="cursor" aria-hidden="true"></span></h1>
+      <p class="roles">技术管理者 <i>/</i> 系统架构设计者 <i>/</i> AI 工程实践者</p>
+      <p class="bio">15 年 Java 开发经验，曾带领 30 人以上的技术团队。<br>我设计电商与企业服务系统，也开发 AI Agent，<br class="wideBreak">用于需求分析、代码评审和自动化测试。</p>
+      <div class="actions">
+        <a href="#featured" class="btn primary">查看代表作品 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a>
+        <a href="#experience" class="btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h9l5 5v15H5zM14 2v6h5M9 12h6m-6 4h5"/></svg>项目经验</a>
+      </div>
+    </div>
+    <img src="profile/landscape.webp" width="1400" height="600" fetchpriority="high" class="landscape" alt="">
+    </div>
+  </section>
+  <div class="wrap content">
+    <section id="featured">
+      <h2><span class="number" aria-hidden="true">01 /</span>代表作品</h2>
+      <div class="works">
+        <article class="showcase">
+          <div class="summary">
+            <h3><img src="mark.svg" width="35" height="35" alt="">万象集</h3>
+            <p class="subtitle">多业务域商城与 AI 运营</p>
+          </div>
+          <a class="preview" href="wanxiangji.html" aria-label="预览万象集">
+            <div class="window"><div class="chrome"><i></i><i></i><i></i></div><img src="profile/store.webp" alt="万象集桌面首页" width="1340" height="840"></div>
+            <img class="phone" src="profile/phone.webp" alt="万象集手机商城" width="390" height="820">
+          </a>
+          <p>我把商城拆成 10 个可组合的业务域。顾客在万物里协作选购，运营人员用小万分析库存、审批发券，再追踪内容带来的成交。</p>
+          <div class="actions"><a class="btn primary" href="wanxiangji.html">进入万象集 ↗</a><a href="wanxiangji.html#projects">业务案例 →</a><a href="work.html">岗位工作台 →</a></div>
+        </article>
+        <article class="showcase">
+          <div class="summary">
+            <h3><img src="experience/tuji/mark.svg" width="35" height="35" alt="">途集</h3>
+            <p class="subtitle">车生活商城与跨系统履约</p>
+          </div>
+          <a class="preview" href="experience/tuji/" aria-label="预览途集">
+            <div class="window"><div class="chrome"><i></i><i></i><i></i></div><img src="profile/classic.webp" alt="途集桌面首页" width="1340" height="840"></div>
+            <img class="phone" src="profile/classic-phone.webp" alt="途集手机商城" width="390" height="820">
+          </a>
+          <p>一张订单同时买车顶箱、到店安装和电子券。我用四套系统演示仓库发货、门店核销和会员权益如何分别推进、共同对账。</p>
+          <div class="actions"><a class="btn primary" href="experience/tuji/">进入途集 ↗</a><a href="experience/tuji/#projects">业务案例 →</a><a href="experience/tuji/experience/roadshop/console.html">运营后台 →</a></div>
+        </article>
+      </div>
+    </section>
+    <section id="skills">
+      <h2><span class="number" aria-hidden="true">02 /</span>技术能力</h2>
+      <div class="skills">
+        <div class="selectors" role="group" aria-label="技术能力方向">
+          <button aria-pressed="true" aria-controls="system"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l9-4 9 4-9 4zM3 11l9 4 9-4M3 16l9 5 9-5"/></svg><span>系统架构<small>15 年 Java 开发</small></span></button>
+          <button aria-pressed="false" aria-controls="scale"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19h18M6 15v-4M12 15V4M18 15V8"/></svg><span>性能工程<small>50 万日活服务</small></span></button>
+          <button aria-pressed="false" aria-controls="delivery"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 20v-2a4 4 0 0 1 8 0v2M13 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8M3 20v-2a4 4 0 0 1 4-4M6 5a4 4 0 0 0 0 7M21 20v-2a4 4 0 0 0-2-4"/></svg><span>技术管理<small>30+ 人团队</small></span></button>
+          <button aria-pressed="false" aria-controls="engineering"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v4M9 2h6M4 7h16v12H4zM8 11v2m8-2v2M9 16h6M1 10v6m22-6v6"/></svg><span>AI 工程<small>工具约束与评测</small></span></button>
+        </div>
+        <article id="system">
+          <h3>服务怎样拆，取决于谁能修改数据</h3>
+          <p>在企业服务重构中，我先划分组织、人事、账号和权益的职责，再决定哪些能力共享。员工可以尚未开户，也可能关联多个旧账号。改动关联关系时，历史权益仍归原账号。</p>
+          <ol><li><b>员工名册</b>确认在职与组织</li><li><b>账号关联</b>核对登录身份</li><li><b>权益账本</b>保留原始归属</li></ol>
+          <div><small>Java · Spring Cloud · Dubbo · MySQL · 达梦 DM8</small><a href="system-design.html" class="more">看服务拆分取舍 →</a></div>
+        </article>
+        <article id="scale">
+          <h3>先拆开耗时，再判断该改哪一层</h3>
+          <p>我为移动应用设计过日均 50 万活跃用户的服务端集群。在卡券项目中，我把远程调用、规则查询和索引分别比较，验证批量处理是否还能保留单张券的失败和补偿。</p>
+          <ol><li><b>隔离变量</b>固定输入与索引</li><li><b>批量读取</b>合并重复查询</li><li><b>逐项核对</b>保留失败与重试</li></ol>
+          <div><small>Redis · MongoDB · Kafka · Nginx · SQL 调优</small><a href="batch.html" class="more">拆解批量领券 →</a></div>
+        </article>
+        <article id="delivery">
+          <h3>把跨团队协作落到每一次交付</h3>
+          <p>我从零组建过 20 人团队，也带过 30 人以上的技术团队。多仓项目里，我按任务隔离开发，把版本、数据库变更和验收结果逐项对应，避免把一个服务启动成功当作整条业务已可用。</p>
+          <ol><li><b>需求评审</b>写明验收条件</li><li><b>并行研发</b>隔离任务与版本</li><li><b>集成交付</b>回查实际业务</li></ol>
+          <div><small>团队建设 · 版本规划 · Git · Jenkins · 自动化回归</small><a href="release-review.html" class="more">查看发布检查清单 →</a></div>
+        </article>
+        <article id="engineering">
+          <h3>AI 可以协助评审，写入权限由工具控制</h3>
+          <p>我在多轮评审中发现，第一次只读不代表追问时也能保持只读。我要求把审查和修改拆成不同入口，再用相同任务对照，分别检查结论质量、写入尝试和文件变化。</p>
+          <ol><li><b>固定任务</b>复用两轮问题</li><li><b>限制工具</b>隔离写入能力</li><li><b>核对结果</b>检查文件差异</li></ol>
+          <div><small>AI 辅助开发 · 契约检查 · 工具权限 · 对照实验</small><a href="ai-review.html" class="more">查看双轮评测方法 →</a></div>
+        </article>
+      </div>
+      <article class="architecture">
+        <div class="arch-head">
+          <h3>架构设计 <span>/</span> 一笔退款，谁来记账？</h3>
+          <div class="modes" role="group" aria-label="切换订单阶段">
+            <button aria-pressed="true" aria-controls="paid">结清后</button>
+            <button aria-pressed="false" aria-controls="refunded">全额退货后</button>
+          </div>
+        </div>
+        <p>一副标价 259 元的耳机，用了 20 元券和 1,800 积分。我用订单行关联交易、权益和结算，让每个系统只处理自己负责的账。</p>
+        <div aria-live="polite">
+          <dl id="paid">
+            <div><dt>交易中心</dt><dd>实付 221 元</dd><dd>按实际支付金额锁定退款上限。</dd></div>
+            <div><dt>会员与卡券</dt><dd>抵扣 38 元</dd><dd>分别记录 18 元积分抵扣和 20 元优惠券。</dd></div>
+            <div><dt>供方结算</dt><dd>已结 150 元</dd><dd>按下单时的供货协议价结算。</dd></div>
+          </dl>
+          <dl id="refunded">
+            <div><dt>交易中心</dt><dd>退回 221 元</dd><dd>原路退回现金，保留原支付流水。</dd></div>
+            <div><dt>会员与卡券</dt><dd>返还 1,800 积分</dd><dd>冲回消费奖励，原券仍有效时返券。</dd></div>
+            <div><dt>供方结算</dt><dd>追加 −150 元</dd><dd>保留已结账单，新增关联原行的调整单。</dd></div>
+          </dl>
+        </div>
+        <a class="more" href="case-coupons.html">在万象集演练退货与对账 →</a>
+      </article>
+    </section>
+    <section id="experience">
+      <h2><span class="number" aria-hidden="true">03 /</span>项目经验</h2>
+      <div class="history">
+        <details open><summary><b>企业服务平台与信创重构</b><span>架构与交付</span><small>员工身份、权限与多仓协作</small></summary>
+          <p>集团统一运营员工任务、培训、竞赛与福利，各组织只能访问有权管理的人员。旧账号与员工名册并非一一对应。</p><p>我确定业务域划分、改造优先级和授权条件。能确认归属的历史账号保留原身份，候选冲突时整组暂缓。团队按环境组织达梦数据库变更，并分别核验登录、任务操作和历史权益。</p><a class="more" href="release-review.html">多仓交付验证 →</a>
+        </details>
+        <details><summary><b>集团商城与多品牌交易平台</b><span>技术管理与核心开发</span><small>订单、履约与跨品牌复用</small></summary>
+          <p>不同品牌复用交易能力，但首页、活动、备件选购和改装社区的体验各不相同。</p><p>我承担过小程序订单和售后模块开发，参与品牌商城服务划分和接口评审。在集团商城中，我明确重复账号的保留边界、卡券归属核查方式，以及商品与供应商的匹配条件。</p><a class="more" href="migration.html">订单行建模 →</a>
+        </details>
+        <details><summary><b>供应商 ERP 与商品协同</b><span>系统集成与性能优化</span><small>规格同步、履约与订单导出</small></summary>
+          <p>商城与供方系统对商品、规格和渠道关系的表达不同。同一规格出现在多个商品下，简单去重会少掉有效关系。</p><p>我参与商品同步和供应商服务开发，将商品信息与规格挂载分开处理。我还提出大批量订单导出的性能目标，借助 AI 对照游标分页、流式写入和结果回读，检查同秒订单是否漏行。</p><a class="more" href="export.html">导出一致性 →</a>
+        </details>
+        <details><summary><b>营销卡券与会员权益平台</b><span>性能分析与规则验证</span><small>两套卡券系统与 CRM 对接</small></summary>
+          <p>一套系统要处理领取记录检索和核销对账，另一套需要批量领取、库存冻结和失败补偿。</p><p>我把两套系统的查询审计和改造范围分开，推动 CRM 领券的批量调用与规则预取。验证时固定索引条件，再检查重复券、超时与部分失败，避免把数据库收益算作代码收益。</p><a class="more" href="batch.html">批量请求对照 →</a>
+        </details>
+        <details><summary><b>渠道数据平台与流程自动化</b><span>数据服务开发</span><small>经销商排行、统计与 RPA</small></summary>
+          <p>渠道运营需要按组织和时间查看排行、导出报表，并把重复操作交给自动化流程。</p><p>我参与排行接口、定时统计、报表导出和 RPA 流程调整。针对统计宽表，我评估了按高频维度预聚合与游标分页，重点核对去重口径和数据刷新时差。这部分仍属于方案评估。</p><a class="more" href="fullstack.html">导出任务防重 →</a>
+        </details>
+      </div>
+      <p class="scope">早期还曾主导企业软件平台的多租户架构实现，组建外贸服务研发团队，带队将单机应用改造为分布式集群。</p>
+    </section>
+    <section id="ai">
+      <div class="heading">
+        <h2><span class="number" aria-hidden="true">04 /</span>AI 工程实践</h2>
+        <a class="more" href="wanxiangji.html#blueprint">小万 AI 产品蓝图 →</a>
+      </div>
+      <p class="context">开发万象集时，我先写清业务规则，再用 AI 辅助设计界面、编写代码和测试。例如，一笔来自短视频的订单，支付后应记入作品收入，全额退款后净收应回到零。我把这条规则写进自动化测试，防止改动影响归因。</p>
+      <div class="lab">
+        <div class="switches" role="group" aria-label="选择小万实践场景">
+          <button aria-pressed="true" aria-controls="shopping">协作购物</button>
+          <button aria-pressed="false" aria-controls="operations">商城经营</button>
+          <button aria-pressed="false" aria-controls="media">新媒体运营</button>
+        </div>
+        <div class="scenario" id="shopping">
+          <h3>两个人一起选课，谁能看到会员价？</h3>
+          <p>输入“预算 550 元，周六上午双人陶艺”。邀请家人投票时只展示公开参考价，购买人确认后再根据自己的卡券和积分核价。</p>
+          <p><b>验证重点</b> 切换共选人，检查会员权益是否泄露。回到购买人视角，确认结算前重新核价。</p>
+          <a href="experience/roadshop/#xiaowan">体验 AI 购物 ↗</a><a href="identity.html">阅读设计取舍 →</a>
+        </div>
+        <div class="scenario" id="operations">
+          <h3>90 元预算，能发几张 30 元券？</h3>
+          <p>选定双人陶艺课，让小万结合预算、库存和符合条件的会员数试算名单。运营提交后，由负责人审批，再由运营确认发券。</p>
+          <p><b>验证重点</b> 在试算器中把余量降到 1 件，检查发券上限。在经营演示中确认发券后，核对会员券包和批次回执。</p>
+          <a href="experience/roadshop/console.html#M0601/market/advisor">体验 AI 商城经营 ↗</a><a href="ai-operations.html">试算发券上限 →</a>
+        </div>
+        <div class="scenario" id="media">
+          <h3>一条内容带来的订单退款后，怎么算收入？</h3>
+          <p>复用已审批的活动，生成抖音分镜、小红书笔记或视频号草稿。人工审核价格和文案后模拟发布，沿作品链接进店下单。</p>
+          <p><b>验证重点</b> 核对作品归因与商城订单，确认同一笔收入只计算一次。退款后再看净收是否冲回。</p>
+          <a href="experience/roadshop/console.html#M0601/market/studio">体验 AI 新媒体运营 ↗</a><a href="media.html">查看归因规则 →</a>
+        </div>
+      </div>
+      <p class="scope">三个场景使用本地规则和模拟回执，未接入大模型、真实支付或社交平台账号。</p>
+    </section>
+    <section id="writing">
+      <div class="heading"><h2><span class="number" aria-hidden="true">05 /</span>技术文章</h2><a class="more" href="articles.html">全部文章 →</a></div>
+      <div class="articles"><a href="ai-delivery.html"><span>AI 研发效能</span><strong>AI 写得更快，交付一项需求能省多少成本？</strong><i aria-hidden="true">↗</i></a>
+<a href="system-design.html"><span>系统架构</span><strong>订单、库存和结算，什么时候值得拆成服务？</strong><i aria-hidden="true">↗</i></a>
+<a href="fullstack.html"><span>全栈开发</span><strong>从 Vue 按钮到 Java 服务，怎样避免重复导出？</strong><i aria-hidden="true">↗</i></a>
+<a href="agent.html"><span>Agent 开发</span><strong>做一个排查 Agent，怎样让结论有据可查？</strong><i aria-hidden="true">↗</i></a>
+<a href="ai-review.html"><span>AI 工程</span><strong>让 AI 只做评审，为什么还要测第二轮？</strong><i aria-hidden="true">↗</i></a></div>
+    </section>
+  </div>
+</main>
+<footer class="wrap"><a class="brand" href="#intro"><img src="profile/avatar.svg" width="28" height="28" alt="">lisonglin</a><span class="rights">© lisonglin · 原创作品仅供体验，未经许可请勿复制、分发或商用。</span><a href="#intro">回到顶部 ↑</a></footer>
+</body>
+</html>

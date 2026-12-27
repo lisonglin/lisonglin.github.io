@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>万象集 · 前往万物里</title>
+<script>
+const section = location.hash.slice(1).split(/[/?]/)[0]
+const pages = {
+  member:'#me', privileges:'#benefits', share:'#social', wallet:'#wallet',
+  cart:'#cart', orders:'#orders', deals:'#deals', rewards:'#rewards',
+  campaign:'console.html#M0601/market/list', insights:'console.html#M0901/market/report',
+  loyaltyOps:'console.html#M1802/market/benefits', engagement:'console.html#M1802/market/rewards',
+  partners:'console.html#M1802/market/social', growth:'console.html#M1802/market/growth'
+}
+location.replace('../roadshop/' + (Object.hasOwn(pages, section) ? pages[section] : ''))
+</script>
+</head>
+<body><a href="../roadshop/">进入万物里商城</a></body>
+</html>

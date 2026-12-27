@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>会员中心、积分与成长体系 · 商城产品方案 | lisonglin</title>
+<meta name="description" content="从拾色画材的单件退货到途集的混合履约，演示会员成长、等级权益、积分支付、奖励冲回和运营对账。">
+<link rel="icon" href="mark.svg">
+<link rel="stylesheet" href="style.css?v=5d5d8b7252">
+<style>
+.read{max-width:870px}
+.read h1{margin:14px 0}
+.read h3{margin:24px 0 4px}
+.read h3+p{margin-top:6px}
+.read li{margin:9px 0}
+.read .cover{padding:30px;color:white;background:#113e3c url(experience/member/landscape.svg) right center/auto 100% no-repeat;border-radius:18px;margin:24px 0}
+.cover b{display:block;font-size:26px}
+.cover span{font-size:15px;color:#e1f1e9}
+.cover a{display:inline-block;padding:10px 16px;background:#f7d799;color:#183c37;border-radius:8px;font-weight:650;font-size:15px;margin:18px 15px 0 0}
+.cover a+a{background:white}
+.cover a:hover{background:#fff1cb}
+.contents{display:flex;flex-wrap:wrap;gap:7px 20px;color:var(--blue);font-size:15px;padding-bottom:15px;border-bottom:1px solid var(--line)}
+.read .scope{font-size:14px}
+.read td,.read th{vertical-align:top}
+.read td:first-child{font-weight:600;min-width:6em}
+.read .numbers :is(th,td){text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.read .numbers :is(th,td):first-child{text-align:left}
+.numbers tbody tr:last-child{font-weight:650;background:#e7f4ee}
+.scroll{overflow:auto}
+@media(max-width:720px){
+.read .cover{padding:19px;background-image:linear-gradient(90deg,#113e3c 0%,#113e3caa 65%,transparent),url(experience/member/landscape.svg);background-position:right center}
+.read h1{font-size:clamp(22px,7vw,32px)}.read .contents{justify-content:flex-start}.cover b{font-size:clamp(18px,5vw,21px)}.cover span{display:block;max-width:15em;font-size:14px}.cover a{font-size:13px;padding:9px;margin-right:5px}
+.read h2{font-size:22px}.read ol,.read ul{padding-left:20px}.read li,.read p{font-size:16px}.read .numbers :is(th,td){padding:9px 4px;font-size:12px}
+}
+</style>
+<link rel="stylesheet" href="notes-theme.css?v=066d7f6d12"></head>
+<body>
+<header><div class="wrap bar"><a class="brand" href="./"><img src="mark.svg" width="32" height="32" alt="">lisonglin</a><a class="textlink" href="./#check-member">← 返回案例目录</a></div></header>
+<main class="wrap read"><article><p>早期设计推演 · 文中为独立算例。<a href="experience/roadshop/#connect">体验当前商城交易 →</a></p>
+<small>PRODUCT DESIGN　/　商城会员经营</small>
+<h1>会员中心、积分与成长体系</h1>
+<p>林小满离铂金会员还差 140 成长值。她想用完手上的 1,800 积分，又担心影响升级。如果收货后只留下水彩本，她能退多少钱，还能保留铂金权益吗？</p>
+<div class="cover"><b>花掉积分，仍然可以升级</b><span>积分用来抵货款，成长值由实际完成的消费决定。</span>
+<div><a href="experience/member/">拾色画材 · 体验升降级 ↗</a><a href="experience/member/">途集 · 体验积分支付 ↗</a></div></div>
+<nav class="contents" aria-label="方案目录"><a href="#scope">产品范围</a><a href="#growth">等级与权益</a><a href="#points">积分规则</a><a href="#refund">订单算例</a><a href="#mile">途集接入</a><a href="#ops">运营与风控</a><a href="#check">交付验收</a></nav>
+<p class="scope">独立设计案例 · AI 辅助实现。两家虚构商城共用一套计算规则，各自维护会员、积分和订单。拾色会员样本刷新还原，途集的演练数据在本机保留。拾色的卡券演练另有独立数据。下文的入会授权、后台审批、定时任务和生产对账为接入设计。</p>
+<h2 id="scope">01　从第一次入会到第二次购买</h2>
+<p>商城要提高首购后的复购率，同时控制积分成本。顾客应能在三处做决定。商品页解释这笔消费能得什么，结算页让顾客权衡本次少付多少和未来少得多少，会员中心说明每一次变动的来源、到期日和补救方式。</p>
+<table><thead><tr><th>场景</th><th>用户看到什么</th><th>系统怎么处理</th></tr></thead><tbody>
+<tr><td>注册与入会</td><td>权益、积分有效期、服务条款及独立的营销订阅选项</td><td>登录后主动入会，按商城和用户唯一建档，保留条款版本。拒绝营销仍可使用会员权益。</td></tr>
+<tr><td>首购与激活</td><td>当前等级、升级差额、签到和首单预计奖励</td><td>签到按会员和营业日去重。消费奖励随商品交付入账，待付款订单不计入成长。</td></tr>
+<tr><td>复购与留存</td><td>可用、冻结、即将到期的积分，以及新等级能多得多少积分</td><td>在到期前 7 天提示。已订阅的用户可收到一次提醒，支付或领取后重新计算可用量。</td></tr>
+<tr><td>售后与退出</td><td>退款前展示现金、返分、奖励撤销和预计等级</td><td>客服按原单解释明细。退出前核对未结订单和冻结权益，提示余额处理方式，停止营销触达。</td></tr>
+</tbody></table>
+<h2 id="growth">02　用成长值定级，用等级决定回馈</h2>
+<p>每行商品完成交付后，现金实付每满 ¥1 增加 1 成长值。该行成长值乘以下单时的等级倍率，向下取整得到奖励积分。每行独立取整，先完成的商品触发升级时，其余商品仍按原倍率发奖。新等级从下一笔订单生效。</p>
+<table><thead><tr><th>等级</th><th>成长值</th><th>积分倍率</th><th>实付 ¥100 的回馈</th></tr></thead><tbody>
+<tr><td>白银</td><td>0–499</td><td>1 倍</td><td>100 分，可抵 ¥1</td></tr>
+<tr><td>黄金</td><td>500–999</td><td>1.2 倍</td><td>120 分，可抵 ¥1.20</td></tr>
+<tr><td>铂金</td><td>1,000–2,999</td><td>1.5 倍</td><td>150 分，可抵 ¥1.50</td></tr>
+<tr><td>钻石</td><td>3,000 起</td><td>2 倍</td><td>200 分，可抵 ¥2</td></tr>
+</tbody></table>
+<p>首版按累计净成长值定级，达到门槛立即升级，无年度清零。仅在消费退款或纠错时回退成长值并重新定级。签到、积分支付和积分过期均不直接扣减成长值。用积分会降低当次现金实付，因此本次新增成长值也会减少。</p>
+<h2 id="points">03　让每一分都能查到来处和去处</h2>
+<h3>如何赚、如何花</h3>
+<p>每日签到送 20 分，每个营业日限一次。新发积分有效期 365 天，先花最早到期的批次。100 积分抵 ¥1，允许按 1 分抵 ¥0.01。先计算年卡价、满减和优惠券，再取可用积分与券后应付金额（分）的 10% 两者中的较小值，向下取整。积分不可提现或转赠。</p>
+<table><thead><tr><th>交易节点</th><th>积分账户</th><th>顾客可核对的结果</th></tr></thead><tbody>
+<tr><td>试算</td><td>只读余额，给出抵扣上限</td><td>切换积分支付，现金应付和预计奖励一起更新</td></tr>
+<tr><td>提交订单</td><td>可用转冻结，记录积分批次、行分摊和等级快照</td><td>待付款显示已冻结数量，中断重试继续使用这笔冻结</td></tr>
+<tr><td>支付或关闭</td><td>成功只扣冻结。未支付关单释放积分、券与库存</td><td>付款不会再扣一次可用积分，关闭后可重新下单</td></tr>
+<tr><td>交付</td><td>按商品行发放奖励，增加成长值</td><td>未交付的行仍显示预计奖励</td></tr>
+<tr><td>退款成功</td><td>返还该行原抵扣积分，撤销已发的积分和成长值</td><td>现金按原渠道退，整单全部退款后恢复通用券</td></tr>
+</tbody></table>
+<h3>到期与透支</h3>
+<p>冻结中的批次保留至支付或关闭。解冻或退款时按原批次返还，已过期的部分另给 7 天使用期。已自然到期的消费奖励不重复扣除。若奖励已在下一单花掉，先扣其余可用积分，差额列为待补扣。可用数最低显示 0，后续入账先补差额，不从现金退款中扣钱。</p>
+<p class="callout">在拾色点「模拟 7 天后」，观察期初 300 分到期。重置后先用积分支付，再推进 7 天，收货并退款。核对过期部分返还后的使用期限。</p>
+<h2 id="refund">04　实算一笔只退水彩盒的订单</h2>
+<p>默认样本不签到。两件商品合计 ¥300，最多可抵 3,000 分，余额只有 1,800 分。用完后实付 ¥282。按各行券后金额的累计占比分摊积分，后一行以累计结果减去前面已分金额，保证尾差不丢失。</p>
+<div class="scroll"><table class="numbers"><thead><tr><th>商品</th><th>原价</th><th>抵扣积分</th><th>实付</th><th>成长值</th><th>奖励积分</th></tr></thead><tbody>
+<tr><td>旅行水彩盒</td><td>¥180</td><td>1,080</td><td>¥169.20</td><td>169</td><td>202</td></tr>
+<tr><td>棉浆水彩本</td><td>¥120</td><td>720</td><td>¥112.80</td><td>112</td><td>134</td></tr>
+<tr><td>合计</td><td>¥300</td><td>1,800</td><td>¥282</td><td>281</td><td>336</td></tr>
+</tbody></table></div>
+<ol>
+<li>下单冻结 1,800 分，可用为 0。支付后冻结为 0，成长值仍是 860。</li>
+<li>收货后新增 281 成长值，总计 1,141，升至铂金。积分余额为 336。</li>
+<li>只退水彩盒，退现金 ¥169.20，返还 1,080 分并撤销 202 分奖励。余额变为 1,214，成长值回到 972，恢复黄金等级。</li>
+<li>若水彩本也退掉，再返还 720 分并撤销 134 分，积分和成长值分别回到 1,800 和 860。</li>
+</ol>
+<a class="textlink" href="experience/member/">在拾色逐笔核对 →</a>
+<h2 id="mile">05　把同一套规则接入途集</h2>
+<p>途集购物车、商品详情、订单与售后已接入<a class="textlink" href="coupons.html#mile">卡券中心</a>。会员中心只接收优惠后的商品行与履约事件。畅行年卡是独立付费权益，激活后 365 天内，新订单实物及安装商品价打 95 折，工时、电子券和年卡本身不打折。成长等级仍独立计算。</p>
+<p>从<a class="textlink" href="experience/member/">途集会员中心</a>点「体验混合订单」。商品含工时共 ¥1,477，满减 ¥30、用券 ¥20 后应付 ¥1,427。打开积分支付，再抵 ¥18，现金应付 ¥1,409。</p>
+<div class="scroll"><table class="numbers"><thead><tr><th>商品</th><th>发奖时点</th><th>抵扣积分</th><th>实付</th><th>成长值</th><th>奖励积分</th></tr></thead><tbody>
+<tr><td>车顶远行箱</td><td>确认收货</td><td>1,559</td><td>¥1,221.09</td><td>1,221</td><td>1,465</td></tr>
+<tr><td>滤芯更换</td><td>安装完工</td><td>156</td><td>¥122.11</td><td>122</td><td>146</td></tr>
+<tr><td>精洗券</td><td>门店核销</td><td>85</td><td>¥65.80</td><td>65</td><td>78</td></tr>
+<tr><td>合计</td><td>全部履约</td><td>1,800</td><td>¥1,409</td><td>1,408</td><td>1,689</td></tr>
+</tbody></table></div>
+<p>在「我的订单」选择对应子单切到后台，按单号完成发货或门店核销。安装开始时不发奖，完工后再发。回到「会员中心」或后台「会员与人群」，可按子单编号交叉核对。已使用的服务和已激活的年卡不支持自助退货。</p>
+<h2 id="ops">06　运营怎样管预算，客服怎样查差异</h2>
+<h3>发布规则</h3>
+<p>运营选择商城、适用人群和生效期，配置等级门槛、倍率、抵扣比例、单次上限和奖励预算。保存前校验门槛递增、活动时间无重叠，再用临界值订单试算。财务按最大发放量折算成本，复核后生成新版本。暂停活动只阻止新参与，已承诺的奖励仍按下单版本履约。</p>
+<h3>资金和权益分账</h3>
+<p>样例按商城承担积分成本、商家按现金净额参与分账。活动若改由平台补贴商家，需在订单行额外保存出资方与应收补贴，退款时同步冲回。财务每天按商城核对支付回执、冻结记录、积分流水和履约行。积分折算金额用于预算分析，不计入顾客现金实付。</p>
+<p class="callout">期末积分净额 = 期初积分 + 签到 + 已发消费奖励 − 撤销奖励 − 到期 − 已支付积分 + 退款返还 − 当前冻结。拾色「运营核对」按订单重算净抵扣和净奖励，再与账户余额比对。</p>
+<h3>防重与异常处理</h3>
+<ul>
+<li>会员主键由商城与会员编号共同确定。冻结、扣除和释放按支付单去重。发奖按子单和交付事件去重，退回按退款单与商品行去重。历史流水只追加更正记录。</li>
+<li>多个订单争用余额时，校验账户版本并原子冻结。余额不足时返回新报价，请顾客重新确认。关单后收到迟到的支付通知，先核查渠道结果，转异常队列处理原路退款，避免直接重开订单。</li>
+<li>客服只能按授权范围查订单与流水。异常签到、集中退款或批量调分进入复核。手工调整必须附工单、原因、调整前后值和独立复核人。</li>
+</ul>
+<h2 id="check">07　如何验收和衡量效果</h2>
+<p>首期先在画材商城验证金额和升降级，再按履约类型逐项接入途集。正式灰度前回放历史订单，要求逐行金额合计等于支付单、重复回调不重复发放、全退可还原净消费。发现差异时暂停新增积分支付，保留查询、解冻、退款和既有订单发奖。</p>
+<table><thead><tr><th>指标</th><th>计算口径与决策</th></tr></thead><tbody>
+<tr><td>30 日复购率</td><td>首单完成后 30 天内再次完成有效订单的人数，除以已满观察期的首购会员人数。剔除全退单，按同渠道分组对照。</td></tr>
+<tr><td>积分使用率</td><td>实际使用积分的支付单数除以可用积分支付的成功订单数。同步观察收银台退出率，判断抵扣选择是否清晰。</td></tr>
+<tr><td>积分成本率</td><td>净抵扣折算金额除以退款后的券后成交额。结合净增复购毛利决定是否调整倍率或上限。</td></tr>
+<tr><td>异常与申诉</td><td>跟踪超时未解冻、重复奖励、退款差额、升级后退货和降级申诉。逐笔追到规则版本与原始事件。</td></tr>
+</tbody></table>
+<p class="scope">原型按整条商品行退款，拾色以按钮模拟时间推进、收货和退款成功。真实鉴权、渠道支付、并发控制、部分数量退货与经营数据采集均未接入。以上指标为评估方案。</p>
+<div class="next"><a class="textlink" href="experience/member/">体验拾色会员中心 →</a><a class="textlink" href="experience/member/">体验途集积分支付 →</a></div>
+</article></main><footer class="wrap"><a href="./#check-member">← 返回首页案例</a><a href="coupons.html">阅读卡券方案 →</a></footer>
+</body></html>

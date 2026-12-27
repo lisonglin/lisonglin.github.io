@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>途集供应商管理 · MILE Supply：重构后的双端供应链协同工作台 · lisonglin</title>
+<meta name="description" content="从传统后台式供应商 ERP 出发的产品重构案例：诊断旧系统菜单割裂、履约硬拆页签与对账冗余状态，重构为浅色 SLA 驱动的 6+1 供应链协同工作台。">
+<link rel="icon" href="mark.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css?v=5d5d8b7252">
+<link rel="stylesheet" href="notes-theme.css?v=066d7f6d12"></head><body class="blueprint">
+<header><div class="wrap bar"><a class="brand" href="./"><img src="mark.svg" width="32" height="32" alt="">lisonglin</a><a href="./#cases" class="textlink">← 返回个人主页</a></div></header>
+<main class="wrap read"><article><p>早期设计推演 · 文中为独立算例。<a href="experience/roadshop/#connect">体验当前商城交易 →</a></p><small>CASE STUDY / 产品重构与双端架构案例</small>
+<h1>途集供应商管理 · MILE Supply：重设计一套供应链协同工作台</h1>
+<p>许多企业内部的供应商后台是在多年迭代中堆砌出来的：查一笔异常单要跨三四个菜单、每接一个外部仓库就要在顶栏加一个页签、月底对账状态拆得又碎又难扫视。</p>
+<p>我以大型电商产品经理与技术负责人的视角，对这类传统后台做了彻底的信息架构重构，并以<strong>途集供应商管理 · MILE Supply</strong>为名做了一套原创浅色 SaaS 风格的双端纯前端原型（平台运营中台 + 商家工作台共用本地状态），使用全渠道生活方式与数字权益的全新虚构数据。</p>
+<p class="callout"><strong>体验范围</strong>　本页提供原创双端纯前端在线演示（<a class="textlink" href="experience/supplymesh/" target="_blank" rel="noopener">打开途集供应商管理 · MILE Supply 演示 ↗</a>），使用虚构零售数据。</p>
+<div class="actions" style="margin:18px 0 24px;"><a class="primary" href="experience/supplymesh/" target="_blank" rel="noopener">进入双端在线演示 ↗</a><a href="./#check-supplymesh">查看代表项目 ↓</a></div>
+<h2>01　先诊断：旧式供应商后台的五个常见问题</h2>
+<table><thead><tr><th>维度</th><th>常见旧设计</th><th>一线运营与商家的真实痛点</th></tr></thead><tbody>
+<tr><td>首页工作台</td><td>平铺一组数字卡片</td><td>只展示数量，不告诉运营“哪一单最紧急、下一步点哪里”</td></tr>
+<tr><td>订单与审单</td><td>人工审单、订单查询、发货、售后各自独立</td><td>排查一笔异常订单要跨多个菜单来回复制单号</td></tr>
+<tr><td>发货管理</td><td>把不同三方仓/接口硬拆成一排顶部页签</td><td>新增履约商就得改菜单，运营必须先记住“这单归哪家仓”</td></tr>
+<tr><td>售后处理</td><td>只显示细碎状态名，不标注轮到谁操作</td><td>平台客服与商家互相等待，拉长响应周期</td></tr>
+<tr><td>月度对账</td><td>把“异常待甲确认/待乙确认”拆成多组冗余状态</td><td>页签冗长难以扫视，增加财务对账心智负担</td></tr>
+</tbody></table>
+<h2>02　重构后的 6+1 信息架构</h2>
+<ol><li><strong>履约驾驶舱（Control Tower）。</strong>以近 30 天履约准时率、超时预警、低库存水位替代平铺计数，并聚合<strong>优先级行动队列</strong>，让运营与商家打开首页就能按紧急度推进。</li>
+<li><strong>订单与风控中心。</strong>合并风控拦截与订单检索，按状态胶囊筛选；点击任意订单号弹出 <strong>360° 全链路抽屉</strong>，同屏呈现商品锁价快照、关联履约包裹与售后工单。</li>
+<li><strong>SLA 驱动的履约调度。</strong>彻底取消按三方接口拆 Tab 的做法，改为「待发货 / 待数字直充 / 履约超时预警 / 已履约」任务队列；「商家直发 / 平台中心仓 / 三方代发仓 / 数字权益直充」收敛为筛选维度与标签。</li>
+<li><strong>商品与供货中心。</strong>类目导航 + 供货 SKU 结算价 + <strong>安全库存水位预警</strong>，支持一键筛出低库存商品并快速补货。</li>
+<li><strong>工单化售后仲裁。</strong>覆盖仅退款、退货退款、换货三类工单，每张工单显式标注<strong>当前责任方</strong>（平台 / 商家 / 已结案），配合完整处理时间线避免互相等待。</li>
+<li><strong>5 阶段双向财务对账。</strong>将冗余状态收敛为「待核对 → 异议协商中 → 待开票 → 待付款 → 已结清」，同步标出<strong>当前待办方</strong>与跨期售后冲减金额，清晰支撑双方核对、仲裁、开票与付款结清。</li></ol>
+<h2>03　双端隔离与视觉区隔</h2>
+<table><thead><tr><th>工作台</th><th>主色识别</th><th>可见视角与典型动作</th></tr></thead><tbody>
+<tr><td>平台运营中台</td><td>靛蓝（运营全局）</td><td>风控放行派单、全局 SLA 排查、售后初审与退款、财务仲裁与付款、商家评级管理</td></tr>
+<tr><td>商家工作台</td><td>翠绿（主体隔离）</td><td>仅看本司数据：接单发货/数字直充、低库存补货、退换货收货重寄、确认账单/提异议/上传发票</td></tr>
+</tbody></table>
+<p>在交互演示中，两个工作台共享同一份浏览器状态源：在商家端确认一张对账单或完成超时包裹发货后，切回运营中台即可即时看到行动队列缩减、超时预警归零与待办方切换。</p>
+<div class="actions"><a class="primary" href="experience/supplymesh/" target="_blank" rel="noopener">进入双端在线演示 ↗</a><a href="./#projects">返回代表项目</a><a href="commerce.html">看完整商城蓝图 →</a></div>
+</article></main><footer class="wrap"><span>lisonglin · 产品重构案例</span><a href="./#cases">返回项目经验 ↑</a></footer></body></html>

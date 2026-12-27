@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>卡券中心产品方案 · 拾色画材商城 | lisonglin</title>
+<meta name="description" content="从一笔跨店订单拆解商城卡券中心的活动配置、资格与领券、互斥与共用、锁券核销、结算分摊和退款冲回。附两组商城交互演练。">
+<link rel="icon" href="mark.svg">
+<link rel="stylesheet" href="style.css?v=5d5d8b7252">
+<style>
+.read{max-width:850px}
+.read h1{margin:15px 0 10px}
+.read h2{scroll-margin-top:12px}
+.read h3{margin:22px 0 8px}
+.read .abstract{margin-top:10px;max-width:40em}
+.read .overview{padding:24px 28px;border-radius:16px;background:#e6e8ff url(experience/coupons/tickets.svg) no-repeat right center;background-size:36% auto;margin:24px 0}
+.overview b{display:block;font-size:28px;letter-spacing:-.04em}
+.overview span{display:block;font-size:15px;color:#414f78;margin:3px 0 16px}
+.overview a{display:inline-block;font-size:15px}
+.read .contents{display:flex;gap:9px 20px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding:5px 0 18px;color:var(--blue);font-size:15px}
+.read .scope{font-size:14px;color:#53627e}
+.read td:first-child,.read th:first-child{width:20%;font-weight:600}
+.read td,.read th{vertical-align:top}
+.read .numbers td,.read .numbers th{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.read .numbers :is(td,th):first-child{text-align:left}
+.read .numbers tr:last-child{background:#eef2fe;font-weight:600}
+.scroll{overflow:auto}
+.read .actions{flex-wrap:wrap}
+.read li{margin:9px 0}
+@media(max-width:680px){
+.read .overview{background-size:33% auto;background-position:102% 4%;padding:18px}
+.overview b{font-size:20px}.overview span{font-size:13px;max-width:78%}
+.read h2{font-size:22px}.read p,.read li{font-size:16px}
+.read .numbers td,.read .numbers th{font-size:12px;padding:10px 3px}
+.read ol,.read ul{padding-left:20px}.read .contents{gap:8px 14px}
+}
+@media(max-width:365px){.read .overview{background-image:none}.overview span{max-width:100%}}
+</style>
+<link rel="stylesheet" href="notes-theme.css?v=066d7f6d12"></head>
+<body>
+<header><div class="wrap bar"><a class="brand" href="./"><img src="mark.svg" width="32" height="32" alt="">lisonglin</a><a class="textlink" href="./#coupons">← 返回案例</a></div></header>
+<main class="wrap read"><article><p>早期设计推演 · 文中为独立算例。<a href="experience/roadshop/#connect">体验当前商城交易 →</a></p>
+<small>PRODUCT DESIGN　/　电商营销与结算</small>
+<h1>卡券中心产品方案</h1>
+<p class="abstract">拾色画材商城办写生季。顾客同时领到四张券，想知道怎样买最省。两家店参加同一场大促，想知道平台补贴多少，退掉一件又该扣回多少。用一笔订单回答这三个问题。</p>
+<div class="overview"><b>¥360 的画材，实付 ¥290</b><span>店铺减 ¥30，再跨店减 ¥40。比单用新人券多省 ¥10。</span>
+<a class="primary" href="experience/coupons/">顾客端试算 ↗</a>　<a class="textlink" href="experience/coupons/admin.html">运营后台 ↗</a></div>
+<div class="contents" aria-label="方案目录"><a href="#operations">双端演练</a><a href="#scope">产品边界</a><a href="#campaign">活动与领券</a><a href="#pricing">共用与互斥</a><a href="#redeem">锁券与核销</a><a href="#billing">分摊与结算</a><a href="#refund">退款与返券</a><a href="#mile">途集联动</a><a href="#delivery">接入与验收</a></div>
+<p class="scope">独立设计案例 · AI 辅助实现。商品、用户和金额均为虚构样例。同一浏览器、同一站点下的顾客端和运营后台共享本地数据，刷新后保留。两家商城独立存储。请只输入虚构信息，重置会清空当前商城的全部演练。</p>
+
+<h2 id="operations">双端演练　从新建一张券到退款冲回</h2>
+<p>打开 <a href="experience/coupons/admin.html" target="_blank" rel="noopener" class="textlink">运营后台 ↗</a>，点右上角「打开顾客端」，保留两个标签页。以下金额按拾色商城初始数据计算。后台预置的 M003 老客订单可直接用于对账。</p>
+<table><thead><tr><th>页面</th><th>操作与可检查的结果</th></tr></thead><tbody>
+<tr><td>运营概览</td><td>可查看进行中的活动、已发数量、净核销和实际平台补贴，点待办进入处理页面。</td></tr>
+<tr><td>卡券模板</td><td>创建「阳光券」，平台通用，满 ¥200 减 ¥90，平台出资 100%，有效期 7 天。选择按活动规则共用。</td></tr>
+<tr><td>活动管理</td><td>从该模板建「阳光周末」，全部顾客，支持自领与定向发放，10 张，预算 ¥1,000。保存草稿并提审。模拟复核人审核发布，顾客端会出现新券。</td></tr>
+<tr><td>互斥与共用</td><td>在任何人领券前，找到「店铺周末 × 阳光周末」，从互斥改为共用。双方关系同步更新，任一批次发券后该组合冻结。</td></tr>
+<tr><td>定向发券与领券记录</td><td>给 M001 发放阳光券，检查结果与券号。顾客端自动试算 ¥270，再领店铺券，应付降到 ¥240。重复发放会展示失败原因。</td></tr>
+<tr><td>核销记录</td><td>顾客提交订单。按券号查询，检查两张券先锁定、支付后核销。打开订单可查原单、商品行、补贴与时间记录。</td></tr>
+<tr><td>交易对账</td><td>两行净实付为 ¥152.73、¥87.27。把第一行少填一分、第二行多填一分，整单仍挂起。更正两行并填写复核说明，确认差异清零。</td></tr>
+<tr><td>财务结算</td><td>确认履约并出账，商家确认后模拟付款。两店分别入账 ¥210、¥120。顾客退水彩本后重新对账，生成 −¥120 调整单，确认冲回，净入账 ¥210。</td></tr>
+<tr><td>操作日志</td><td>搜索订单号，回查锁券、支付、对账、付款和退款。各列表可按条件筛选并导出当前结果。</td></tr>
+</tbody></table>
+<p class="callout">要复现下文的 ¥290 默认方案，请用初始四张活动券。也可另选未参与新活动的模拟顾客，只领取店铺券和跨店券。下文保留完整业务方案，正式系统还需接入授权、审批和真实支付渠道。</p>
+<h2 id="scope">01　谁来决定一张券能不能用</h2>
+<p>商城提供用户、商品、店铺、活动价和订单状态。卡券中心负责资格、券库存、组合报价、锁定与核销，输出逐行优惠和出资明细。支付系统确认收退款，结算系统据此生成商家账单。客服可以从订单号追到当时使用的规则版本和操作记录。</p>
+<table><thead><tr><th>角色</th><th>主要入口</th><th>要看清的结果</th></tr></thead><tbody>
+<tr><td>顾客</td><td>商品页、领券大厅、我的券包、收银台</td><td>能领哪些券、何时失效、差多少钱可用、换券后实付多少</td></tr>
+<tr><td>运营</td><td>券模板、活动计划、共用规则、发放记录</td><td>活动可发量、剩余预算、暂停影响和未命中原因</td></tr>
+<tr><td>商家</td><td>活动报名、分摊预览、结算单</td><td>只查本店商品与补贴，按订单行提出异议</td></tr>
+<tr><td>客服与财务</td><td>券流水、退款单、对账与调账</td><td>每次锁定、核销、返还和资金调整都有原始凭据</td></tr>
+</tbody></table>
+<p>本期限定单币种、一次性优惠券和线上订单。顾客付费购买的洗车凭证属于履约商品，到店验码由履约系统负责。储值卡、转赠、多次计次券和线下收银核销留待后续设计。</p>
+
+<h2 id="campaign">02　运营怎样把一场活动发出去</h2>
+<p><strong>券模板</strong>定义优惠方式、门槛、适用范围、共用关系和出资规则。<strong>活动批次</strong>指定发放时间、人群、渠道、总量与预算。<strong>用户券</strong>记录所属商城、持有人、有效期、批次版本和当前状态。一个模板可以用于多期活动，暂停其中一期只影响该期后续领取。</p>
+<table><thead><tr><th>活动</th><th>资格与范围</th><th>优惠及费用承担</th></tr></thead><tbody>
+<tr><td>店铺周末</td><td>全员领，限画具店商品</td><td>满 ¥200 减 ¥30，画具店承担</td></tr>
+<tr><td>平台大促</td><td>全员领，两店商品合并计算</td><td>满 ¥320 减 ¥40，平台承担 75%，商家承担 25%</td></tr>
+<tr><td>会员日</td><td>会员专享，两店通用</td><td>满 ¥200 打九折，最多减 ¥35，平台承担</td></tr>
+<tr><td>首单礼遇</td><td>无支付成功记录的新客，全场独享</td><td>满 ¥350 减 ¥60，平台承担</td></tr>
+</tbody></table>
+<h3>从草稿到结束</h3>
+<ol>
+<li>运营选模板和店铺，配置领取起止、指定商品或排除清单、单人限领、券有效期、渠道、出资比例与预算。预览门槛上下各一分钱的订单，以及最坏情况下的补贴额。</li>
+<li>商家确认承担上限，财务复核预算，运营发布。比例合计不等于 100%、预算不足、范围为空或同一对券同时配置允许和禁止时，阻止发布并指出冲突项。</li>
+<li>按单张最高出资额和发放量预留各方预算。例如平台大促再发 36 张，平台最多需 ¥1,080，商家合计最多需 ¥360。核销按实际额入账，到期释放未用预留。共用规则变更另开版本，历史券继续遵循领取时的约定。</li>
+<li>顾客主动领取，或由会员入会事件触发发放。按商城、批次、用户和请求号去重，再检查资格和限领。库存、领取记录与计数一并提交。重复请求返回原结果，抢最后一张只有一人成功。批量领券逐张返回已领、领完、暂停或不符合资格。</li>
+</ol>
+<p>样例每人每批限领一张，领取即生效，有效期为 7 × 24 小时，截止时刻不可再锁。活动结束停止发放，已领券仍按券面有效期使用。券包按可用、待生效、已锁、已用、已过期分类，展示具体截止时间和适用商品。运营暂停发放不能作废已领券。</p>
+
+<h2 id="pricing">03　为什么最大面额不一定最划算</h2>
+<p>顾客选择 ¥240 的水彩和 ¥120 的水彩本。两件都符合平台活动，只有水彩可以使用店铺券。先按商品活动价计算，再扣店铺券，最后核算平台优惠。运费、积分抵扣和付费权益本期不计入门槛。</p>
+<table><thead><tr><th>第一张券</th><th>可以共用</th><th>互斥条件</th></tr></thead><tbody>
+<tr><td>店铺券</td><td>跨店券或会员券，二选一</td><td>新人券、第二张店铺券</td></tr>
+<tr><td>跨店券</td><td>店铺券</td><td>会员券、新人券、其他跨店券</td></tr>
+<tr><td>会员券</td><td>店铺券</td><td>跨店券、新人券、其他会员券</td></tr>
+<tr><td>新人券</td><td>单独使用</td><td>所有其他券</td></tr>
+</tbody></table>
+<p>先排除不同商城、过期、非本人和不适用商品，再检查活动是否允许用券。每单至多一张店铺券和一张平台券。两张券必须互相允许，单向允许或未配置均拒绝共用。独享优先。按每个合法组合逐步重算门槛，按实付由低到高排列，同价优先少用券，再按固定券标识排序。</p>
+<table><thead><tr><th>方案</th><th>计算过程</th><th>顾客实付</th></tr></thead><tbody>
+<tr><td>新人券</td><td>360 − 60，独享</td><td>¥300</td></tr>
+<tr><td>店铺与会员</td><td>360 − 30 = 330，再减 33</td><td>¥297</td></tr>
+<tr><td>店铺与跨店</td><td>360 − 30 = 330，仍满 320，再减 40</td><td><strong>¥290</strong></td></tr>
+</tbody></table>
+<p class="callout"><strong>少一分钱时</strong>　若水彩本改为 ¥109.99，扣完店铺券只剩 ¥319.99，跨店券不能再叠。收银台应解释“还差 ¥0.01”，并保留单用跨店券这一选项。顾客可以手动选择其他组合，改动商品或新领券后重新推荐。</p>
+
+<h2 id="redeem">04　下单锁券，支付成功才核销</h2>
+<table><thead><tr><th>节点</th><th>状态变化与失败处理</th></tr></thead><tbody>
+<tr><td>试算</td><td>只读报价。返回候选组合、不可用原因、逐行分摊及报价版本。试算不占用券。</td></tr>
+<tr><td>提交订单</td><td>再次校验资格、商品价格、券状态和报价。变化时展示差额并请顾客重选。整组券同时锁定 15 分钟，任一张失败就全部撤销。首单资格同一时间只允许一单占用。</td></tr>
+<tr><td>支付成功</td><td>按商城、订单和支付流水验证金额及锁归属，整组从已锁转已核销，生成核销流水与待结算明细。相同回执重复到达返回原结果。</td></tr>
+<tr><td>取消或超时</td><td>查单确认未支付后解锁。仍在有效期则恢复可用，过期则标记已过期。有效期内成功锁券的订单可在本次锁定期内完成支付。</td></tr>
+<tr><td>迟到回执</td><td>先查支付和锁记录。已释放后才收款，冻结履约并进入异常队列。核实无法按原报价重新锁定时发起原路退款，禁止占用别单已锁券。</td></tr>
+</tbody></table>
+<p>首单资格在提交时复核，首次支付成功后关闭。取消未支付订单可再试。整单退款恢复券记录，首单资格不重置，券包要说明资格变化。已支付但核销回执未知时，按原请求号查询或重试，客服可见处理进度，结算等待确认。</p>
+
+<h2 id="billing">05　平台补多少，两家店各收多少</h2>
+<p>店铺券的 ¥30 全记在水彩行。跨店券以剩余的 ¥210 和 ¥120 为权重，分别分摊 ¥40 优惠和 ¥30 平台补贴。金额按分计算，按固定订单行顺序将累计份额向下取整，再减前行累计值，最后一行承接尾差。每行优惠减去平台补贴即商家让利。</p>
+<div class="scroll"><table class="numbers"><thead><tr><th>商品</th><th>原价</th><th>实付</th><th>平台补贴</th><th>商家让利</th><th>应收</th></tr></thead><tbody>
+<tr><td>水彩</td><td>240</td><td>184.55</td><td>19.09</td><td>36.36</td><td>203.64</td></tr>
+<tr><td>水彩本</td><td>120</td><td>105.45</td><td>10.91</td><td>3.64</td><td>116.36</td></tr>
+<tr><td>合计 / 元</td><td>360</td><td>290</td><td>30</td><td>40</td><td>320</td></tr>
+</tbody></table></div>
+<p><strong>每行都要满足两条等式。</strong>原价等于实付、平台补贴与商家让利之和。商家应收等于顾客实付加平台补贴。本例不计运费、佣金和税费。</p>
+<p>运营按活动查看补贴占用与实际消耗。财务按商家和账期汇总已履约且过售后观察期的明细，核对订单行、支付净额、核销流水与出资明细。商家确认后进入付款，回单匹配后结清。若缺流水、重复入账或差额非零，挂起问题行，交财务复核，保留调账原因和审批人。</p>
+
+<h2 id="refund">06　退水彩本，为什么要冲回 ¥116.36</h2>
+<p>顾客只付了 ¥105.45，因此退给顾客 ¥105.45。平台同时撤回 ¥10.91 补贴，纸品店应收减少 ¥116.36。水彩行的成交价和出资保持原样。即使剩下的商品已不满 ¥320，也不追扣跨店优惠。</p>
+<ul>
+<li>结算前退款，移除待结算金额。结算后退款，在下期追加关联原账单的负向流水，原账单保持 ¥320，净应收变为 ¥203.64。</li>
+<li>按退款单号和原订单行防重，累计退款不能超过原行实付。部分退款不返券。全部退款成功后返还原券，保留原到期时间，已过期的券不延期。返券不增加批次可领量。</li>
+<li>支付退款失败时保留处理中状态，不提前返券或冲账。返券失败独立重试，超过重试上限生成客服工单，禁止重复退款。</li>
+</ul>
+
+<h2 id="delivery">07　换一个商城，怎样验收</h2>
+<h3 id="mile">途集车生活商城 · 用一笔跨店订单核对两端</h3>
+<p>在同一浏览器打开 <a class="textlink" href="experience/coupons/" target="_blank" rel="noopener">途集领券中心 ↗</a> 和 <a class="textlink" href="experience/coupons/admin.html?shop=mile" target="_blank" rel="noopener">途集卡券运营后台 ↗</a>。两端共用用户券、支付单号、商品行号和退款记录。画材商城单独存储。</p>
+<ol>
+<li>选择初始顾客 M001。在后台「定向发券」发放平台大促跨店券。打开途集「我的卡券」，按券号核对来源。在便携充气泵的商品详情里领取店铺券，也可以直接在购物车领取。</li>
+<li>在领券中心点「选入购物车」，勾选便携充气泵和折叠露营椅。商品合计 ¥448，满减 ¥30，店铺券抵 ¥30，跨店券再抵 ¥40，最后使用 1,800 积分抵 ¥18，实付 ¥330。切换用券组合可查看差额。</li>
+<li>提交订单后查后台「核销记录」。模拟支付中断时保留锁，支付成功后生成两条核销记录。超时则释放优惠券、库存和积分。购买的精洗服务券另在「我的卡券」展示，使用时到店验码。</li>
+<li>按订单行在「交易对账」核对现金 ¥180.03 和 ¥149.97。在途集运营后台给充气泵发货，由顾客确认收货。露营椅由门店备货并核销自提。两行都完成后到卡券后台出账、商家确认并模拟付款。商家应收 = 现金实付 + 积分抵扣 + 券补贴，本单为 ¥330 + ¥18 + ¥30 = ¥378。</li>
+<li>在途集申请退充气泵，商城后台同意后验收入库。顾客退现金 ¥180.03、返 981 抵扣积分，同时撤销该行履约奖励。卡券后台重新对账并冲回 ¥206.20（含 ¥16.36 券补贴），保留露营椅应收 ¥171.80。部分退款不返券。另下一笔未发货、未核销自提的订单，依次退完全部商品可验证返券。</li>
+</ol>
+<p class="callout">途集按顾客保留独立的演练购物车、会员与商城订单。用券订单的财务确认统一由卡券后台处理，结果回写途集分账流水。预置历史订单和未用券订单保留商城原流程。操作「重置演练」会同时清空所选商城的本地演练数据。</p>
+<table><thead><tr><th>交付阶段</th><th>验收办法</th></tr></thead><tbody>
+<tr><td>可点原型</td><td>先改店铺券与跨店券为互斥，拾色最低价变为 ¥297。重置后恢复 ¥290。暂停发券不影响已领券。超时可重下单，已核销券不能重复核销。</td></tr>
+<tr><td>交易接入</td><td>并发抢末张、两单争同一张券、迟到支付和重复退款。核对券库存不为负、同一券只有一个有效锁、资金流水只生效一次。跨商城请求不得读写其他商城的券。</td></tr>
+<tr><td>结算试点</td><td>选两家店按同一账期并行核账。逐行核对实付、补贴、应收和退款。未解释差额、重复核销或越权访问均阻止扩大范围。暂停新发券，保留存量券履约与退款通道。</td></tr>
+</tbody></table>
+<p><strong>运营如何判断活动是否值得继续？</strong>按同一批次跟踪领券转化率（领券人数 ÷ 符合资格的曝光人数）、到期后净核销率（扣除全退返券的已用券数 ÷ 成功发券数）、每个净成交订单的平台补贴。与同类未发券人群对照净成交和毛利，同时监控重复核销、超时未解锁和未对平金额。</p>
+<p class="scope">原型按订单出账，以商品行核对模拟渠道数据。按商家汇总跨订单账期、真实身份与权限隔离、多终端并发、支付渠道接入、资金划拨和异常工单属于正式接入范围。</p>
+<div class="actions"><a class="primary" href="experience/coupons/">体验拾色画材 ↗</a><a href="experience/coupons/admin.html">进入运营后台 →</a><a href="experience/coupons/">进入途集领券中心 →</a><a href="commerce.html">查看商城蓝图 →</a></div>
+</article></main>
+<footer class="wrap"><a href="./#check-coupons">← 回到首页案例</a><a href="#scope">返回方案 ↑</a></footer>
+</body></html>

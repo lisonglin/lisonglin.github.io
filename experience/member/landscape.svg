@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 280" fill="none">
+<defs>
+ <linearGradient id="sky" x2="0.8" y2="1"><stop stop-color="#113e3c"/><stop offset="1" stop-color="#41857c"/></linearGradient>
+ <linearGradient id="shade"><stop stop-color="#113e3c"/><stop offset=".46" stop-color="#113e3c" stop-opacity=".88"/><stop offset=".76" stop-color="#113e3c" stop-opacity="0"/></linearGradient>
+ <pattern id="grain" width="7" height="7" patternUnits="userSpaceOnUse"><path d="m0 4 5-2" stroke="#ffe7ad" stroke-width=".8" opacity=".22"/></pattern>
+ <path id="fir" d="M0 0l-4 19 2-1-6 15 4-2-8 18h24L4 31l5 2-7-15 3 1z"/>
+ <path id="spark" d="M0-6Q1 0 5 0 1 0 0 6Q-1 0-5 0-1 0 0-6" fill="#ffe2a3"/>
+</defs>
+<path fill="url(#sky)" d="M0 0h560v280H0z"/>
+<circle cx="445" cy="107" r="65" fill="#ffb269"/>
+<circle cx="445" cy="107" r="77" stroke="#ffcf87" stroke-width=".6"/>
+<circle cx="445" cy="107" r="86" stroke="#ffcf87" stroke-dasharray="1 5"/>
+<use href="#spark" x="340" y="42"/><use href="#spark" x="533" y="30"/><use href="#spark" x="290" y="79"/>
+<path d="m280 146 58-62 43 17 20 6 24 17 11-1 26-21 13 1 44-33 49 19v125H280z" fill="#e9c996"/>
+<path d="m288 149 51-64-8 34 54 1 23 15 55-32-19 26 73-56-5 41 53-24v120H285" fill="#c78156"/>
+<path d="m206 161 89-51 32 9 19-6 81 38 51-40 28 9 54-31v122H235" fill="#79a18b"/>
+<path d="m220 166 96-43 79 40 63-14 81-29 21-14v84H220" fill="#326f6c"/>
+<path fill="#f8d391" d="M267 169h293v111H255z"/>
+<path fill="#69998b" d="M370 171h138l-84 6 12 3-56 9 80-3-1 20h-98z"/>
+<path fill="#28615b" d="m560 141-104 28 46 6-32 2 59 5-64 14 95 6zM232 149l124 8 56 13-53 9 76 17-159 10z"/>
+<path fill="#164e48" d="M560 169q-38 12-79 33t-83 10l53 16 109 9zM207 160q90 28 115 35t91 23l-85 1 66 19H210"/>
+<g fill="#113e3c"><use href="#fir" x="551" y="132"/><use href="#fir" x="531" y="150"/><use href="#fir" x="511" y="165"/><use href="#fir" x="339" y="149"/><use href="#fir" x="324" y="132"/></g>
+<path fill="#0a3233" d="M190 177q73 9 156 47t112 36l-72-21q92-4 174-45v86H205z"/>
+<g fill="#0a3233"><use href="#fir" x="466" y="189"/><use href="#fir" x="487" y="179"/><use href="#fir" transform="translate(527 116) scale(2.2)"/><use href="#fir" transform="translate(556 82) scale(3)"/><use href="#fir" transform="translate(305 115) scale(2)"/></g>
+<path fill="url(#grain)" d="M0 0h560v280H0z"/><path fill="url(#shade)" d="M0 0h560v280H0z"/>
+<path d="M399 72q7 0 11 6 3-6 10-7m-1-12q6 0 9 4 3-4 8-5" stroke="#653f32" stroke-width="2"/>
+</svg>

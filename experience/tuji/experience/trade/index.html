@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>途集交易迁移 · MILE Migration</title><link rel="icon" href="../../mark.svg">
+<meta name="description" content="在浏览器中扮演迁移负责人，体验订单预检、执行、双向对账、发货冲突与恢复。合成途集商城数据，无需安装。">
+<link rel="stylesheet" href="app-r4.css?v=f2274730e2">
+<script defer src="app-r4.js?v=119fae66eb"></script><script defer src="../../bridge.js?v=a85c8813c8"></script></head>
+<body>
+<header><div class="wrap bar"><a href="./" class="logo"><span>⇄</span>途集交易迁移</a><div class="links"><a href="../../">作者主页</a><a href="../../#projects">代表项目 ↗</a></div></div></header>
+<main class="wrap">
+<section class="intro"><div><small>MILE MIGRATION　/　浏览器模拟</small><h1 id="heading">途集商城 · 新旧商城切换</h1><p>把历史订单迁入新店，同时保护新店正在履约的订单。数据只在当前标签页处理。</p></div>
+<div class="tools"><button id="export">导出报告 ↓</button><button id="reset">更新基线</button></div></section>
+<nav aria-label="项目阶段" id="stages"></nav>
+<div role="status" aria-live="polite" id="message"></div>
+<div id="panel"></div>
+<aside><h2>操作记录</h2><ol id="history"></ol></aside>
+<noscript>请启用浏览器 JavaScript 以操作演示。</noscript>
+<input hidden id="upload" type="file" accept=".json,application/json">
+</main>
+<footer class="wrap"><span>仅限合成样本 · 不接入生产数据库</span><a href="../../commerce.html">架构设计 ↗</a></footer>
+</body></html>

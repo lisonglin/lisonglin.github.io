@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>从零规划一家画材店的交易系统 · lisonglin</title>
+<meta name="description" content="电商系统项目蓝图，覆盖角色、业务流程、模块边界、实施顺序、异常处理和上线验收。">
+<link rel="icon" href="mark.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css?v=5d5d8b7252">
+<link rel="stylesheet" href="notes-theme.css?v=066d7f6d12"></head><body class="blueprint">
+<header><div class="wrap bar"><a class="brand" href="./"><img src="mark.svg" width="32" height="32" alt="">lisonglin</a><a href="./#architecture" class="textlink">← 返回系统架构</a></div></header>
+<main class="wrap read"><article><p>早期设计推演 · 文中为独立算例。<a href="experience/roadshop/#connect">体验当前商城交易 →</a></p><small>PROJECT BLUEPRINT / 项目建设方案</small>
+<h1>从零规划一家画材店的交易系统</h1>
+<p>设想一家店既卖单支画笔，又卖包含画笔的套装。顾客可以分单收货、单件退货。店主还要把旧商城的历史订单迁进来，切换期间仓库照常发货。</p>
+<p>如果由我独立承接这套系统，我会首先交付一条能跑通的订单流程，让店主、客服和仓库对着同一笔订单确认规则，再扩展供应商和财务能力。</p>
+<p class="callout"><strong>当前交付范围</strong>　这是虚构场景的完整建设方案。<a href="experience/coupons/" class="textlink">拾色画材卡券中心 ↗</a> 已作为纯前端作品开放体验。下文的商城、支付、仓库和结算部分是系统设计，未接入真实交易。</p>
+<h2>01　让每个角色完成一件具体的事</h2>
+<table><thead><tr><th>角色</th><th>工作入口</th><th>完成标准</th></tr></thead><tbody>
+<tr><td>顾客</td><td>商城、订单与售后</td><td>能买到有库存的商品，看到各包裹进度并按明细申请售后</td></tr>
+<tr><td>店铺运营</td><td>商品、套装、价格与活动</td><td>调价或替换组件后，历史订单仍能解释当时的成交内容</td></tr>
+<tr><td>供应商与仓库</td><td>备货、拣货和出库</td><td>只看本方任务，同一件货不因重复通知再次发出</td></tr>
+<tr><td>客服</td><td>异常订单和退换货</td><td>查看原始成交、已退和剩余可退，能解释每个处理决定</td></tr>
+<tr><td>财务</td><td>交易、退款与结算清单</td><td>每笔结算都能追到原订单行，差异可以标记、复核与追踪</td></tr>
+</tbody></table>
+<h2>02　先用一笔订单验证模块边界</h2>
+<p>一位顾客买一套水彩画具和一支单独的画笔。套装也包含一支同款画笔。两件商品应只显示两行，仓库却需要准备两支笔。假设画笔只剩一支，这笔订单就无法完整履约。</p>
+<ol><li><strong>目录与交易。</strong>目录维护今天的套装。下单时保存价格、促销分摊和组件快照，避免日后改款改变旧订单。</li>
+<li><strong>库存与支付。</strong>根据组件汇总实际数量，一次校验和预占。支付成功后确认占用。超时释放后又收到成功回执时，重新检查履约条件，无法继续则转异常处理。</li>
+<li><strong>履约与售后。</strong>按仓库拆出配送任务，保留任务与订单行的对应关系。签收后单退一支独立画笔，只冲减这条明细的可退额，不能误退整个套装。</li>
+<li><strong>结算与核对。</strong>销售和退款各自记流水，按实际履约与合同周期生成结算。跨周期退款保留原交易引用，另记调整项。</li></ol>
+<h3>跨店促销怎样接入交易</h3>
+<p>在这家画材商城里，画具店和纸品店可以共同参加写生季。订单先请求卡券中心试算，提交时锁券，支付成功后核销。财务按商品行查看出资分摊，售后按原单冲回。<a class="textlink" href="coupons.html">查看卡券中心产品方案 →</a></p>
+<h2>03　独立开发时怎样控制复杂度</h2>
+<p>第一版我会选择模块化单体。顾客端和运营端共用一套业务能力，模块各自拥有数据写入口。先用同库事务处理订单和预占，支付、物流等外部动作交给适配器，事务提交后再投递。这样可以独立调试和部署核心流程，也保留将来拆分的边界。</p>
+<table><thead><tr><th>设计层次</th><th>主要职责</th><th>必须守住的边界</th></tr></thead><tbody>
+<tr><td>入口</td><td>顾客端、管理后台、供应商端</td><td>鉴权同时检查身份、组织、动作和资源归属</td></tr>
+<tr><td>业务模块</td><td>目录、交易、库存、履约、售后、结算</td><td>跨模块通过明确的业务操作修改数据，报表不能反向修改交易</td></tr>
+<tr><td>异步与集成</td><td>支付回执、物流通知、文件任务</td><td>记录请求与处理结果，重复通知不二次生效，失败可重试与转人工</td></tr>
+<tr><td>数据与运营</td><td>主库、查询视图、审计、对账</td><td>记录数据截止时间和操作者。汇总数字可以追到原始对象</td></tr>
+</tbody></table>
+<p>如果导出持续影响交易写入，我会先将任务和读负载独立。只有容量、隔离或独立发布的需求有实测依据时，再拆分服务。独立开发的时间优先用于业务正确性、异常恢复和可观测性。</p>
+<h2>04　按可验收的结果分期交付</h2>
+<table><thead><tr><th>阶段</th><th>交付范围</th><th>验收场景</th></tr></thead><tbody>
+<tr><td>业务确认</td><td>角色清单、原型、术语与状态表</td><td>店主和仓库能用同一笔订单解释“卖了几件、拣几件”</td></tr>
+<tr><td>首条交易</td><td>商品、下单、预占、模拟支付、取消</td><td>两人同时购买最后一件，最多一人成功。重复通知不多扣库存</td></tr>
+<tr><td>交付与退款</td><td>多仓发货、签收、明细退款</td><td>一单两包，部分退款不改变另一包的履约状态</td></tr>
+<tr><td>运营与财务</td><td>权限、供应商、账单、异常追踪</td><td>不同供应商隔离。销售、退款与结算按明细核对</td></tr>
+<tr><td>新旧切换</td><td>预检、增量追平、灰度、对账和恢复演练</td><td>预览后已发货的订单不被覆盖，后续发生新交易时拒绝盲目恢复</td></tr>
+</tbody></table>
+<h2>05　何时允许切换</h2>
+<p>上线前准备版本清单、测试结果、备份可恢复证明、异常处理人和回退阈值。先限定店铺或订单范围，核对库存、支付、出库与退款。出现重复发货、账实不符或跨组织越权，暂停扩围，保留期间新增的交易，再决定修复或撤回。</p>
+<p>真实的收款、结算和仓储需要商家渠道授权、联调及业务验收。个人可以负责需求、架构、实现、测试与部署，业务确认和资金授权仍由相应责任人完成。</p>
+<div class="actions"><a class="primary" href="./#architecture">查看系统架构 ↗</a><a href="./#projects">返回代表项目</a></div>
+</article></main><footer class="wrap"><span>lisonglin · 方案设计</span><a href="./#experiences">体验与点检 →</a></footer></body></html>
